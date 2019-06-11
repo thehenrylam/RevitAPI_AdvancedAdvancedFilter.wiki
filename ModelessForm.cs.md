@@ -43,7 +43,8 @@ public void UIAppEvent_IdlingEventHandler(object sender, IdlingEventArgs args)
 
 ...
 
-case UpdateTreeView:		/// Updates the individual nodes of the treeView
+/// Updates the individual nodes of the treeView
+case UpdateTreeView:		
 	// Step 1: Update all viewable elements for the current view on dataController
 	dataController.SetMode(filter);
         // Step 2: Update the treeView element outside of the API context
@@ -54,7 +55,8 @@ case UpdateTreeView:		/// Updates the individual nodes of the treeView
 	});
 	break;	
 
-case UpdateTreeViewSelection: 	/// Applies the selection from Revit itself onto the treeView
+/// Applies the selection from Revit itself onto the treeView
+case UpdateTreeViewSelection: 	
 	// Step 1: Get the current selected elements
 	ICollection<ElementId> currentSelected = revitController.GetSelectedElementIds();
 	// Step 2: Update the selected elements for dataController
@@ -66,7 +68,8 @@ case UpdateTreeViewSelection: 	/// Applies the selection from Revit itself onto 
 	});
 	break;
 
-case SelectElementIds: 		/// Applies the selection from the treeView to Revit
+/// Applies the selection from the treeView to Revit
+case SelectElementIds: 		
 	// Step 1: Update dataController's select element list
 	dataController.UpdateSelection();  // ???
 	// Step 2: Select ElementIds
@@ -79,7 +82,8 @@ case SelectElementIds: 		/// Applies the selection from the treeView to Revit
 	}
 	break;
 
-case ShiftSelection:  		/// Shifts the movable elements from one point to another in Revit
+/// Shifts the movable elements from one point to another in Revit
+case ShiftSelection:  		
 	// Step 1: Get movable elementIds
 	List<ElementId> movableIds = dataController.MovElementIds;
 	// Step 1.1: Quit if nothing to move
@@ -91,7 +95,8 @@ case ShiftSelection:  		/// Shifts the movable elements from one point to anothe
 	revitController.CopyAndMoveElements(movableElementIds, coords, copyAndShift);
 	break;
 
-case Nothing:  			// Checks if Revit & TreeView are the same or not and reacts accordingly
+/// Checks if Revit & TreeView are the same or not and reacts accordingly
+case Nothing:  			
 	// Step 1: Get selected elementIds from revitController
 	List<ElementId> selElementIdList = revitController.GetSelectedElementIds();
 	// Step 2: Get selected elementIds from dataController
@@ -102,7 +107,8 @@ case Nothing:  			// Checks if Revit & TreeView are the same or not and reacts a
 	if (different) requestHandler.AddRequest( UpdateTreeViewSelection );
 	break;
 
-defaut:  			// Reports an error to the user
+/// Reports an error to the user
+defaut:  			
 	TaskDialog.Show( "Warning: Handler given invalid request" );
 	break;
 
