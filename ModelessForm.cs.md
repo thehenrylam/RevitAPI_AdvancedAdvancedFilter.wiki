@@ -9,6 +9,67 @@
 
 # Pseudo-Code #
 
+### ActionShift EventHandler ###
+```C#
+
+private void ActionShiftButton_Click(object sender, EventArgs e)
+{
+	this.haltIdlingHandler = true;
+
+	// Step 1: Get all needed information from actionController
+	bool success = this.actionController.TryGetAllInputs(
+		out List<int> coords, out bool copyAndShift);
+
+	// Step 2: 
+	if (success)
+	{
+		// Step 2.1a: Disable actionController's error prompt
+		this.actionController.DisablePrompt();
+		// Step 2.2a: Set dataController data
+		dataController.SetMovElements(); // Automatic without args?
+		dataController.Coords = coords;
+		dataController.CopyAndShift = copyAndShift;
+		// Step 2.3a: Request ShiftSelected
+		requestHandler.AddRequest(Request.ShiftSelected);
+	}
+	else
+	{
+		// Step 2.1b: Enable 'not valid' error prompts
+		this.actionController.PromptNotValidShifts();	
+	}
+
+	this.haltIdlingHandler = false;
+}
+
+private void ActionResetButton_Click(object sender, EventArgs e)
+{
+	this.actionController.Reset();
+}
+
+ActionShiftTextBox999_TextChanged(object sender, EventArgs e)
+{
+	ActionShiftTextBox_HandleTextChanged(ActionShiftTextBox999);
+}
+
+private void ActionTextBox_HandleTextChanged(
+	System.Windows.Forms.TextBox textBox
+	)
+{
+	// Step 1: Try to get textBox's contents parsed to an integer
+	bool success = Int32.TryParse(textBox.Text, out int value);
+
+	// Step 2: Change the textBox's color depending on its success
+	if (success)
+		textBox.ForeColor = System.Drawing.Color.Black;
+	else
+		textBox.ForeColor = Sytem.Drawing.Color.Red;
+
+	// Step 3: Update the actionController's button state
+	this.actionController.UpdateState();
+}
+
+```
+
 ### IdlingEventHandler ###
 ```C#
 public void UIAppEvent_IdlingEventHandler(object sender, IdlingEventArgs args)
