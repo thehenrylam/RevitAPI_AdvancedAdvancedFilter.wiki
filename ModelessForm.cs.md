@@ -9,6 +9,111 @@
 
 # Pseudo-Code #
 
+### Select EventHandler ###
+```C#
+
+private void ElementSelectionTreeView_BeforeCollapse(object sender, TreeViewCancelEventArgs e)
+{
+	// Won't be anything (yet)	
+}
+
+private void ElementSelectionTreeView_AfterCheck(object sender, TreeViewArgs e)
+{
+	if (e.Action == TreeViewAction.Unknown) return;
+	
+	this.haltIdlingHandler = true;
+	
+	// Step 1: Get the check applied to the TreeNodes on dataController
+	List<ElementId> newSelected = dataController.AddSelected(e.Node);
+ 	// Step 2: Apply the new check to the node and the tree itself
+	selectionController.AddCheck( newSelected, e.Node.Check );
+	// Step 3: Get and show the new total for selectionController
+	selectionController.UpdateTotals();
+
+	requestHandler.AddRequest(Request.SelectElementIds);	
+
+	this.haltIdlingHandler = false;
+}
+
+... Somewhere else ...
+
+class dataController
+{
+	public HashSet<ElementId> AddSelected(TreeNode node)
+	{
+		HashSet<ElementId> newlySelected = new HashSet<ElementId>();
+
+		List<string> path = node.Path;
+		string nodeName = node.Name;
+		bool checked = node.Checked;
+
+		// Function don't have to be called by elementTree, might need to use elementTree though
+		HashSet<ElementId> pathElementIds = elementTree.GetNodesFromPath(path);
+		HashSet<ElementId> subSetElementIds = elementTree.GetSubSet();
+
+		selectedElementIds = IntersectOf(pathElementIds, subSetElementIds);
+
+		foreach (ElementId id in selectedElementIds)
+		{
+			newlySelected.Add(id);
+		}
+
+		this.SelElementIds.UnionWith(newlySelected);
+
+		return newlySelected;
+	}
+}
+
+class selectionController
+{
+	public void AddCheckChanged(List<ElementId> newSelected, bool check)
+	{
+		Dictionary<ElementId, TreeNode> nodeDict = this.leafNodes;
+
+		HashSet<TreeNode> treeNodes = new HashSet<TreeNode>();
+
+		foreach (ElementId id in newSelected)
+		{
+			treeNodes.Add( nodeDict[id] );
+		}
+
+		CheckElementIds(treeNodes, check);
+	}
+
+	private void CheckElementIds(HashSet<TreeNode> treeNodes, bool check)
+	{
+		HashSet<TreeNode> nextNodes = new HashSet<TreeNode>();
+		bool continueRecursion = true;
+
+		if (nextNodes[0].Parent == null) continueRecursion = false;
+
+		foreach (TreeNode node in treeNodes)
+		{
+			if ( ShouldBeChecked(node, check) )
+			{
+				node.Check = true;
+			}
+			else
+			{
+				node.Check = false;
+			}
+
+			if (continueRecursion) nextNodes.Add(node.Parent);
+		}
+
+		if (continueRecursion)
+			CheckElementIds(nextNodes);
+
+		return;
+	}
+
+}
+
+... Somewhere else ...
+
+
+```
+
 ### ActionShift EventHandler ###
 ```C#
 
