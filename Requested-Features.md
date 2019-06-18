@@ -1,5 +1,5 @@
 Manager Wants:
-* Make an interactable that filters out what categoryTypes to show within the treeView.
+* ~~Make an interactable that filters out what categoryTypes to show within the treeView.~~
 * ~~Make the button to activate AA Filter to be placed in the `Add-Ins` tab.~~
 * ~~Make a togglelable mode to either:~~
   * ~~expand / collapse itself and its subnodes.~~
