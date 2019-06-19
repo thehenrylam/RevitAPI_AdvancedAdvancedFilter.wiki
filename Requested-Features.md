@@ -10,6 +10,6 @@ Manager Wants:
 * ~~Show `selection counter` for only category level nodes and higher.~~
 * ?? Need a dedicated button to apply the selection from Revit onto TreeView. ??
 * When Revit is minimized, ModelessForm is also minimized.
-* Create something of a filter list (`Architecture`, ... ).
+* ~~Create something of a filter list (`Architecture`, ... ).~~ <- Already done?
 * Make a list of common parameters and filter the elements with these parameters.
 * Make `preference settings`. (e.g. "Always Hide: `Categories`, `CategoryType`, `Family`, `ElementType`")
